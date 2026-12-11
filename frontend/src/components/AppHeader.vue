@@ -2,6 +2,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { useAccountStore } from '../stores/account'
+
+const account = useAccountStore()
 
 const route = useRoute()
 
@@ -20,9 +23,11 @@ const pageTitle = computed(() => {
 
     <div class="header-right">
       <span class="welcome-text">欢迎使用旅途同行</span>
-      <el-avatar :size="34" style="background-color: #409eff">
-        A
-      </el-avatar>
+      <RouterLink to="/app/profile" aria-label="打开个人信息" title="个人信息">
+        <el-avatar :size="34" style="background-color: #316d81">
+          {{ (account.profile?.nickname || account.profile?.username || '我').slice(0, 1) }}
+        </el-avatar>
+      </RouterLink>
     </div>
   </header>
 </template>

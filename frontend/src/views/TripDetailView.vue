@@ -75,7 +75,7 @@ const trip = computed(() =>
         <el-card shadow="hover">
           <h3>每日行程</h3>
           <p>规划每天的旅行活动</p>
-          <el-tag>后续开发</el-tag>
+          <RouterLink :to="{ name: 'itinerary', params: { id: trip.id } }">查看每日行程 →</RouterLink>
         </el-card>
 
         <el-card shadow="hover">

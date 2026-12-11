@@ -14,6 +14,18 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
 
   routes: [
+    {
+      path: '/login',
+      name: 'login',
+      component: () => import('../views/account/AuthView.vue'),
+      props: { mode: 'login' },
+    },
+    {
+      path: '/register',
+      name: 'register',
+      component: () => import('../views/account/AuthView.vue'),
+      props: { mode: 'register' },
+    },
     // 游客首页
     {
       path: '/',
@@ -30,6 +42,25 @@ const router = createRouter({
       path: '/app',
       component: MainLayout,
       children: [
+        {
+          path: 'itinerary/:id?',
+          name: 'itinerary',
+          component: () => import('../views/itinerary/ItineraryView.vue'),
+          meta: { title: '每日行程' },
+        },
+        ...[
+          { path: 'pois', name: 'pois', title: '景点发现' },
+          { path: 'favorites', name: 'favorites', title: '我的收藏' },
+          { path: 'pois/:poiId(\\d+)', name: 'poi-detail', title: '景点详情' },
+        ].map(({ path, name, title }) => ({
+          path, name, meta: { title }, component: () => import('../views/pois/PoiView.vue'),
+        })),
+        {
+          path: 'profile',
+          name: 'profile',
+          component: () => import('../views/account/ProfileView.vue'),
+          meta: { title: '个人信息' },
+        },
         {
           path: '',
           redirect: '/app/dashboard'
