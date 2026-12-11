@@ -1,0 +1,80 @@
+.poi-page {
+  --ink: #1e443d;
+  --leaf: #236353;
+  max-width: 1160px;
+  margin: 0 auto 40px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.poi-hero {
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 20px;
+  color: white;
+  background: linear-gradient(95deg, #143d36f2, #19392b40), url('../../assets/account/guilin.jpg') center 52% / cover, #325b4c;
+}
+.poi-hero nav { display: inline-flex; gap: 3px; padding: 4px; background: #102e29c7; border-radius: 9px; }
+.poi-hero nav a { color: white; text-decoration: none; font-size: 13px; padding: 8px 12px; border-radius: 6px; }
+.poi-hero nav a.router-link-active { background: #f6f8ed; color: var(--ink); }
+.poi-hero h1 { margin: 28px 0 8px; font-size: clamp(28px, 4vw, 46px); }
+.poi-hero p { margin: 0; line-height: 1.7; }
+.poi-filters, .poi-detail, .poi-state, .poi-card { background: white; border: 1px solid #d9e4df; border-radius: 16px; }
+.poi-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 18px 0 26px; padding: 20px; }
+.poi-filters label { flex: 1 1 140px; min-width: 0; display: grid; gap: 7px; font-size: 13px; font-weight: 600; }
+.poi-filters label:first-child { flex-grow: 2; }
+.poi-filters input, .poi-page button { font: inherit; color: var(--ink); border: 1px solid #bccfc6; border-radius: 8px; padding: 10px 12px; background: white; }
+.poi-filters input { width: 100%; min-height: 42px; }
+.poi-page button { cursor: pointer; min-height: 42px; font-size: 14px; }
+.poi-page button:hover { background: #edf5ef; }
+.poi-page button.poi-primary, .poi-page button[aria-pressed=true] { background: var(--leaf); color: white; }
+.poi-page button:disabled { opacity: .6; cursor: wait; }
+.poi-page :focus-visible { outline: 3px solid #55a994; outline-offset: 2px; }
+.poi-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 14px; }
+.poi-heading h2 { margin: 0; font-size: 21px; }
+.poi-heading > span { font-size: 13px; color: #536e64; }
+.poi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 16px; }
+.poi-card { display: flex; flex-direction: column; padding: 22px; border-top: 4px solid #83af9d; }
+.poi-card .poi-heading, .poi-detail .poi-heading { margin-top: 0; }
+.poi-card .poi-tag { background: #eaf3ed; color: #36654e; border-radius: 16px; padding: 5px 11px; }
+.poi-card .poi-save { display: grid; place-items: center; width: 42px; border-radius: 50%; }
+.poi-card svg { width: 18px; height: 18px; }
+.poi-card h3 { font-size: 23px; margin: 8px 0; }
+.poi-card a, .poi-back, .poi-state a { color: var(--leaf); text-underline-offset: 4px; }
+.poi-card a { text-decoration: none; }
+.poi-card a:hover { text-decoration: underline; }
+.poi-card p, .poi-intro { color: #52675e; line-height: 1.8; }
+.poi-card footer { display: flex; flex-wrap: wrap; gap: 15px; margin-top: auto; padding-top: 14px; border-top: 1px solid #e2eae5; }
+.poi-card footer span { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; }
+.poi-state { padding: 40px 20px; text-align: center; margin-top: 18px; }
+.poi-state > svg { width: 40px; color: #749984; }
+.poi-back { display: inline-block; margin: 20px 0; }
+.poi-detail { padding: clamp(18px, 3vw, 36px); }
+.poi-detail dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 14px; margin-bottom: 0; }
+.poi-detail dl div { background: #f4f7f3; padding: 16px; border-radius: 9px; }
+.poi-detail dt { color: #596e61; font-size: 13px; }
+.poi-detail dd { margin: 7px 0 0; line-height: 1.5; }
+.poi-hero.poi-hero-favorites {
+  background-image: linear-gradient(90deg, #102e35c9, transparent 72%), url('../../assets/favorites-lake.jpg');
+  background-position: 65% 56%;
+}
+.poi-hero.poi-hero-discover {
+  background-image: linear-gradient(95deg, #183b2dcc, transparent 76%), url('../../assets/discover-terraces.jpg');
+  background-position: 65% 54%;
+}
+.saved-album { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(220px,1fr); gap: 18px; }
+.saved-album > * { grid-column: 1/-1; min-width: 0; }
+.saved-album > .poi-hero { grid-column: 1; border-radius: 20px 6px 6px 20px; display: flex; flex-direction: column; align-items: start; justify-content: space-between; min-height: 270px; }
+.saved-album .poi-hero p { max-width: 36em; line-height: 1.85; }
+.saved-album > .album-note { grid-column: 2; padding: clamp(20px,3vw,36px); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; background: #f8f1df; border: 1px solid #e3d6b7; border-radius: 6px 20px 20px 6px; color: #483f30; }
+.album-note svg { width: 27px; height: 27px; color: #986633; }
+.album-note h2 { margin: 0; font: 700 23px/1.4 "Songti SC",SimSun,serif; }
+.album-note p { margin: 8px 0 14px; line-height: 1.8; font-size: 14px; }
+.album-note a { color: #735024; text-underline-offset: 4px; }
+.saved-album > .poi-state,.saved-album > .poi-heading { margin: 0; }
+.saved-album .poi-card { border-top-color: #bc9b65; background: linear-gradient(125deg,#fff,#fffcf4); }
+@media(max-width: 760px) {
+  .saved-album { grid-template-columns: 1fr; gap: 12px; }
+  .saved-album > .album-note,.saved-album > .poi-hero { grid-column: 1; border-radius: 14px; }
+  .saved-album > .album-note { flex-direction: row; justify-content: start; }
+  .album-note svg { flex: 0 0 24px; }
+  .saved-album > .poi-hero { min-height: 205px; }
+}

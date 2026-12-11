@@ -123,10 +123,8 @@ function enterDashboard() {
   router.push('/dashboard')
 }
 
-// 暂时使用工作台作为登录入口
-// 后续由 B 组接入真正的登录页面
 function goToLogin() {
-  router.push('/dashboard')
+  router.push('/login')
 }
 
 // 打开目的地详情

@@ -397,6 +397,10 @@ const features: Feature[] = [
   }
 ]
 function openFeature(feature: Feature) {
+  if (feature.preview === 'itinerary' || feature.preview === 'map') {
+    router.push({ name: 'itinerary', query: feature.preview === 'map' ? { view: 'map' } : {} })
+    return
+  }
   selectedFeature.value = feature
   featureDialogVisible.value = true
 }

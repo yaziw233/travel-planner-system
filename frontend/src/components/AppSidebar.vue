@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { House, Suitcase } from '@element-plus/icons-vue'
+import { House, Suitcase, Compass, Star, Calendar, MapLocation } from '@element-plus/icons-vue'
 import BrandLogo from './BrandLogo.vue'
 const route = useRoute()
 
 // 根据当前页面决定菜单高亮状态
 const activeMenu = computed(() => {
-  if (route.path.startsWith('/trips')) {
+  if (route.name === 'itinerary') return route.query.view === 'map' ? '/app/itinerary?view=map' : '/app/itinerary'
+  if (route.name === 'favorites') return '/app/favorites'
+  if (route.name === 'pois' || route.name === 'poi-detail') return '/app/pois'
+  if (route.path.startsWith('/app/trips')) {
     return '/trips'
   }
   return '/dashboard'
@@ -40,6 +43,10 @@ const activeMenu = computed(() => {
         <el-icon><Suitcase /></el-icon>
         <span>我的旅行</span>
       </el-menu-item>
+      <el-menu-item index="/app/pois"><el-icon><Compass /></el-icon><span>景点发现</span></el-menu-item>
+      <el-menu-item index="/app/itinerary"><el-icon><Calendar /></el-icon><span>每日行程</span></el-menu-item>
+      <el-menu-item index="/app/itinerary?view=map"><el-icon><MapLocation /></el-icon><span>行程地图</span></el-menu-item>
+      <el-menu-item index="/app/favorites"><el-icon><Star /></el-icon><span>我的收藏</span></el-menu-item>
     </el-menu>
 
     <!-- 底部信息 -->
