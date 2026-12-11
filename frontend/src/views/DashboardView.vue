@@ -104,30 +104,51 @@ const heroPhotoPool: Omit<HeroPhoto, 'position'>[] = [
 const heroPhotos = ref<HeroPhoto[]>([])
 let lastHeroPhotoSet = ''
 
+
 function shuffleHeroPhotos() {
   const shuffled = [...heroPhotoPool]
 
+  // 随机打乱图片顺序
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
-    ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+
+    const currentPhoto = shuffled[i]
+    const targetPhoto = shuffled[j]
+
+    if (currentPhoto && targetPhoto) {
+      shuffled[i] = targetPhoto
+      shuffled[j] = currentPhoto
+    }
   }
 
-  const positions: HeroPhoto['position'][] = ['main', 'beach', 'city']
-  let selected = shuffled.slice(0, 3).map((photo, index) => ({
+  // 为三张图片分配展示位置
+  const positions: HeroPhoto['position'][] = [
+    'main',
+    'beach',
+    'city'
+  ]
+
+  const selected: HeroPhoto[] = shuffled.slice(0, 3).map((photo, index) => ({
     ...photo,
-    position: positions[index]
+    position: positions[index]!
   }))
 
   // 用户点击“换一组”时，尽量避免刚好抽到上一组相同的三张。
   let setKey = selected.map(photo => photo.src).sort().join('|')
+
   if (setKey === lastHeroPhotoSet && shuffled[3]) {
-    selected[2] = { ...shuffled[3], position: 'city' }
+    selected[2] = {
+      ...shuffled[3],
+      position: 'city'
+    }
+
     setKey = selected.map(photo => photo.src).sort().join('|')
   }
 
   lastHeroPhotoSet = setKey
   heroPhotos.value = selected
 }
+
 
 
 function dateKey(date: Date): string {

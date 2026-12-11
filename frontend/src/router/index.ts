@@ -1,14 +1,15 @@
 
 import { createRouter, createWebHistory } from 'vue-router'
 
-import HomeView from '../views/HomeView.vue'
-import MainLayout from '../layouts/MainLayout.vue'
+const HomeView = () => import('../views/HomeView.vue')
+const MainLayout = () => import('../layouts/MainLayout.vue')
 
-import DashboardView from '../views/DashboardView.vue'
-import TripsView from '../views/TripsView.vue'
-import TripCreateView from '../views/TripCreateView.vue'
-import TripDetailView from '../views/TripDetailView.vue'
-import DestinationDetailView from '../views/DestinationDetailView.vue'
+const DashboardView = () => import('../views/DashboardView.vue')
+const TripsView = () => import('../views/TripsView.vue')
+const TripCreateView = () => import('../views/TripCreateView.vue')
+const TripDetailView = () => import('../views/TripDetailView.vue')
+const DestinationDetailView = () => import('../views/DestinationDetailView.vue')
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
 
