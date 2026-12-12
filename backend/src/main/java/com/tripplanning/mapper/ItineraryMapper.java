@@ -3,6 +3,7 @@ package com.tripplanning.mapper;
 import com.tripplanning.dto.ItineraryRequest;
 import com.tripplanning.entity.ItineraryItem;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Insert;
@@ -33,8 +34,27 @@ public interface ItineraryMapper {
     @Select(ITEMS + "WHERE i.trip_id = #{tripId} AND i.item_id = #{itemId}")
     ItineraryItem find(@Param("tripId") long tripId, @Param("itemId") long itemId);
 
+    @Select(ITEMS + """
+            WHERE i.trip_id = #{tripId} AND i.activity_date = #{date}
+              AND i.start_time < #{endTime} AND i.end_time > #{startTime}
+              AND (#{excludeId,jdbcType=BIGINT} IS NULL OR i.item_id <> #{excludeId,jdbcType=BIGINT})
+            ORDER BY i.start_time, i.item_id
+            """)
+    List<ItineraryItem> findConflicts(@Param("tripId") long tripId, @Param("date") LocalDate date,
+                                     @Param("startTime") LocalTime startTime, @Param("endTime") LocalTime endTime,
+                                     @Param("excludeId") Long excludeId);
+
     @Select("SELECT COUNT(*) FROM itinerary_items WHERE trip_id = #{tripId}")
     int count(@Param("tripId") long tripId);
+
+    @Select("""
+            SELECT EXISTS(
+                SELECT 1 FROM itinerary_items
+                WHERE trip_id = #{tripId} AND (activity_date < #{startDate} OR activity_date > #{endDate})
+            )
+            """)
+    boolean existsOutsideDates(@Param("tripId") long tripId, @Param("startDate") LocalDate startDate,
+                               @Param("endDate") LocalDate endDate);
 
     @Insert("""
             INSERT INTO itinerary_items

@@ -3,6 +3,7 @@ package com.tripplanning.service;
 import com.tripplanning.dto.TripRequest;
 import com.tripplanning.entity.Trip;
 import com.tripplanning.mapper.GeneratedIdMapper;
+import com.tripplanning.mapper.ItineraryMapper;
 import com.tripplanning.mapper.TripMapper;
 import com.tripplanning.mapper.TripMemberMapper;
 import java.time.LocalDate;
@@ -22,14 +23,16 @@ public class TripService {
 
     private final TripMapper trips;
     private final TripMemberMapper members;
+    private final ItineraryMapper itinerary;
     private final GeneratedIdMapper ids;
     private final TripAccessService access;
     private final OperationLogService logs;
 
-    public TripService(TripMapper trips, TripMemberMapper members, GeneratedIdMapper ids,
+    public TripService(TripMapper trips, TripMemberMapper members, ItineraryMapper itinerary, GeneratedIdMapper ids,
                        TripAccessService access, OperationLogService logs) {
         this.trips = trips;
         this.members = members;
+        this.itinerary = itinerary;
         this.ids = ids;
         this.access = access;
         this.logs = logs;
@@ -61,6 +64,9 @@ public class TripService {
     public Trip update(long tripId, long userId, TripRequest request) {
         Trip before = access.requireOwnerForUpdate(tripId, userId);
         verifyDates(request);
+        if (itinerary.existsOutsideDates(tripId, request.startDate(), request.endDate())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "已有活动超出新日期范围，请先调整这些活动");
+        }
         trips.update(tripId, request);
         Trip after = trips.findById(tripId);
         logs.record(userId, tripId, "UPDATE", "TRIP", tripId, before, after);

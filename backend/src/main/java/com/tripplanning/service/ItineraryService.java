@@ -9,8 +9,10 @@ import com.tripplanning.mapper.ItineraryMapper;
 import com.tripplanning.mapper.PoiMapper;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,6 +22,7 @@ import org.springframework.web.server.ResponseStatusException;
 public class ItineraryService {
 
     private static final int MAX_ACTIVITIES = 500;
+    private static final DateTimeFormatter MINUTE = DateTimeFormatter.ofPattern("HH:mm");
 
     private final ItineraryMapper items;
     private final PoiMapper pois;
@@ -103,6 +106,17 @@ public class ItineraryService {
         if (request.poiId() != null && !Objects.equals(request.poiId(), previousPoi)
                 && pois.findActive(request.poiId()) == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "所选景点不存在或已停用");
+        }
+
+        Long excludedItemId = before == null ? null : before.itemId();
+        List<ItineraryItem> conflicts = items.findConflicts(trip.tripId(), request.activityDate(), start, end,
+                excludedItemId);
+        if (!conflicts.isEmpty()) {
+            String details = conflicts.stream()
+                    .map(item -> item.name() + "（" + MINUTE.format(item.startTime()) + "–"
+                            + MINUTE.format(item.endTime()) + "）")
+                    .collect(Collectors.joining("、"));
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "活动时间与以下安排冲突：" + details);
         }
     }
 
