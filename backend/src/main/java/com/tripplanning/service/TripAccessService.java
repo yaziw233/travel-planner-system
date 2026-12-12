@@ -39,6 +39,18 @@ public class TripAccessService {
         return trip;
     }
 
+    public Trip requireItineraryEditorForUpdate(long tripId, long userId) {
+        Trip trip = requireExisting(trips.findByIdForUpdate(tripId));
+        TripMembership membership = members.findActiveForUpdate(tripId, userId);
+        boolean mayEdit = membership != null
+                && (("OWNER".equals(membership.role()) && trip.creatorId() == userId)
+                    || ("MEMBER".equals(membership.role()) && membership.canEditItinerary()));
+        if (!mayEdit) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "无权编辑此项目的行程");
+        }
+        return trip;
+    }
+
     private Trip requireExisting(Trip trip) {
         if (trip == null || "DELETED".equals(trip.status())) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "旅行项目不存在");

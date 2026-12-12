@@ -1,0 +1,673 @@
+{
+  "info": {
+    "name": "旅游行程规划与协作管理系统 - 成员 C",
+    "description": "在独立测试库按 README 导入本地建表及景点样例，填写集合变量 username 和 password。已有测试账号从登录开始。Postman 会保留 Session Cookie，项目和活动编号从响应自动填入。归档和删除使用本次创建的项目。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "用户和登录",
+      "item": [
+        {
+          "name": "注册测试账号",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/register",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "登录",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "获取当前用户",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "修改本人资料",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/users/me",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nickname\": \"课程联调\",\n  \"phone\": \"+86 138-0000-0000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "旅行项目",
+      "item": [
+        {
+          "name": "创建项目",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/trips",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"北京周末旅行\",\n  \"destination\": \"北京\",\n  \"startDate\": \"2026-12-12\",\n  \"endDate\": \"2026-12-14\",\n  \"plannedPeople\": 3,\n  \"description\": \"课程联调\",\n  \"budget\": 350.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"tripId\", String(pm.response.json().data.tripId));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "读取项目列表",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/trips"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "读取项目详情",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/trips/{{tripId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "修改项目",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/trips/{{tripId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"北京周末旅行（更新）\",\n  \"destination\": \"北京\",\n  \"startDate\": \"2026-12-12\",\n  \"endDate\": \"2026-12-14\",\n  \"plannedPeople\": 3,\n  \"description\": \"课程联调\",\n  \"budget\": 350.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "景点和收藏",
+      "item": [
+        {
+          "name": "按城市筛选景点",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/pois?city=北京"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "查看景点",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/pois/{{poiId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "收藏",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/users/me/favorites/{{poiId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "收藏列表",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users/me/favorites"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "取消收藏",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/users/me/favorites/{{poiId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "每日行程",
+      "item": [
+        {
+          "name": "按日期查行程",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/itinerary?date=2026-12-12"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "创建活动",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/items",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"参观故宫\",\n  \"activityDate\": \"2026-12-12\",\n  \"startTime\": \"09:00\",\n  \"endTime\": \"10:00\",\n  \"poiId\": {{poiId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"itemId\", String(pm.response.json().data.itemId));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set(\"itemVersion\", String(pm.response.json().data.version));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "重叠时段应拒绝",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/items",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"同时间的活动\",\n  \"activityDate\": \"2026-12-12\",\n  \"startTime\": \"09:30\",\n  \"endTime\": \"10:00\",\n  \"poiId\": {{poiId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "更新活动时段",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/items/{{itemId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"参观故宫\",\n  \"activityDate\": \"2026-12-12\",\n  \"startTime\": \"10:00\",\n  \"endTime\": \"11:00\",\n  \"poiId\": {{poiId}},\n  \"version\": {{itemVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "if (pm.response.code === 200) pm.collectionVariables.set(\"itemVersion\", String(pm.response.json().data.version));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "旧版本应拒绝",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/items/{{itemId}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"参观故宫\",\n  \"activityDate\": \"2026-12-12\",\n  \"startTime\": \"09:00\",\n  \"endTime\": \"10:00\",\n  \"poiId\": {{poiId}},\n  \"version\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "删除活动",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/items/{{itemId}}?version={{itemVersion}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "归档与退出",
+      "item": [
+        {
+          "name": "归档项目",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/trips/{{tripId}}/archive"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "查看已归档项目",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/trips?status=ARCHIVED"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "逻辑删除本次创建的项目",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/trips/{{tripId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "已删除项目不可访问",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/trips/{{tripId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "退出登录",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/logout"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "退出后原会话失效",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const payload = pm.response.json();",
+          "pm.test(\"统一响应\", () => pm.expect(payload).to.have.keys(\"code\", \"message\", \"data\"));",
+          "pm.test(\"业务码\", () => pm.expect(payload.code).to.eql(pm.response.code < 400 ? 0 : pm.response.code));"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "username",
+      "value": "c_local_demo",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "poiId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "tripId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "itemId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "itemVersion",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

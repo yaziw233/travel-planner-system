@@ -50,7 +50,7 @@ public class ItineraryService {
     @Transactional
     public ItineraryItem create(long tripId, long userId, ItineraryRequest request) {
         // The trip row also serializes edits to its date range and changes to its activities.
-        Trip trip = access.requireOwnerForUpdate(tripId, userId);
+        Trip trip = access.requireItineraryEditorForUpdate(tripId, userId);
         if (items.count(tripId) >= MAX_ACTIVITIES) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "一个项目最多安排 500 项活动");
         }
@@ -64,7 +64,7 @@ public class ItineraryService {
 
     @Transactional
     public ItineraryItem update(long tripId, long itemId, long userId, ItineraryRequest request) {
-        Trip trip = access.requireOwnerForUpdate(tripId, userId);
+        Trip trip = access.requireItineraryEditorForUpdate(tripId, userId);
         ItineraryItem before = requireItem(tripId, itemId);
         if (request.version() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "修改活动需要传入 version");
@@ -82,7 +82,7 @@ public class ItineraryService {
 
     @Transactional
     public void delete(long tripId, long itemId, long userId, int version) {
-        access.requireOwnerForUpdate(tripId, userId);
+        access.requireItineraryEditorForUpdate(tripId, userId);
         ItineraryItem before = requireItem(tripId, itemId);
         verifyVersion(before, version);
         if (items.delete(tripId, itemId, version) != 1) {
