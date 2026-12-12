@@ -4,42 +4,49 @@
 
 ## 1. 准备数据库
 
-准备 Java 21、Maven 和 MySQL。首次运行建议使用空的开发库。已有数据的库请保留原表，先核对结构，不要重新执行建表脚本。启动应用不会自动建表。
+首次运行请准备 Java 21、Maven 和 MySQL 8.0.16 或更高版本。Spring Boot 启动时不会自动建表。使用同一个 MySQL 实例的成员只需由一人初始化一次，各自使用本机 MySQL 的成员分别在本机执行。
 
-在仓库根目录打开终端，运行 `mysql --default-character-set=utf8mb4 -u <本机用户名> -p`。进入 MySQL 后执行下列命令。也可以在 DBeaver 中选择相同的库，按照顺序打开并执行对应的 SQL 文件。
+**新库只需按顺序运行以下两个文件。** 两份脚本都会选中 `trip_planning`，无需手动建库，也无需再执行 C、D 各自的旧脚本。
 
-```sql
-CREATE DATABASE IF NOT EXISTS trip_planning CHARACTER SET utf8mb4;
-USE trip_planning;
-SOURCE backend/db/c-dev-schema.sql
-```
-
-上一步创建用户、旅行、景点、收藏、行程活动和操作日志共 6 张表。下一步只选择一行执行。
-
-| 使用场景 | 在 MySQL 客户端执行 | 结果 |
+| 顺序 | 文件 | 新库执行结果 |
 |---|---|---|
-| 仅运行当前 C 分支 | `SOURCE backend/db/c-standalone-members.sql` | 补充成员表，共 7 张表 |
-| C 和 D 已合并，仓库中已有 D 的脚本 | `SOURCE database/database_D_only.sql` | 增加成员、邀请、费用、分摊和分享表，共 11 张表 |
+| 1 | [01-schema.sql](db/01-schema.sql) | 创建 `trip_planning` 和 11 张表，末尾显示 `project_table_count = 11` |
+| 2 | [02-data.sql](db/02-data.sql) | 导入景点，末尾显示 `city_count = 10`、`poi_count = 30` |
 
-两种方式都需要 `trip_members`，创建项目时会同步写入创建者的成员记录。D 的脚本固定使用 `trip_planning`。如果之前建过独立测试成员表，`IF NOT EXISTS` 不会更新已有约束和索引。完整联调建议选择新库或先与 D 核对迁移方案。
+成员表 `trip_members` 采用 D 的定义。其他业务表初始为空，注册账号、创建旅行项目和记账等操作会产生相应记录。建好数据库后，邀请、费用和分享功能还需要 D 的后端接口。
 
-最后执行景点脚本并核对结果。
+### 在 DBeaver 中执行
 
-```sql
-SOURCE backend/db/c-seed-10-cities.sql
-SELECT city, COUNT(*) AS poi_count FROM pois GROUP BY city ORDER BY city;
+连接本机 MySQL，使用有建库、建表和写入权限的账号。先打开第一个文件并执行整个 SQL 脚本，确认成功后再执行第二个。刷新数据库列表，展开 `trip_planning` 查看表和数据。
+
+### 使用 MySQL 命令行执行
+
+如果使用命令行，在本 README 所在的后端目录打开终端。该目录应包含 `pom.xml` 和 `db`。将 `your_user` 替换为本机 MySQL 用户名。
+
+```shell
+mysql --default-character-set=utf8mb4 -u your_user -p
 ```
 
-空库导入后有 10 个城市，每城 3 条景点。脚本按城市和名称跳过已有记录。地图标记可用北京故宫和北海公园验证，其他 28 条暂无坐标，仍能搜索和关联活动。无需再导入旧的三条样例数据。
+输入密码并进入 `mysql>` 提示符后，逐行执行以下命令。使用 DBeaver 完成初始化的同学可以直接启动后端。
+
+```sql
+SOURCE db/01-schema.sql
+SOURCE db/02-data.sql
+```
+
+### 已有数据库
+
+- 如果之前已导入过景点，第二份脚本会跳过城市和名称都相同的记录。已有其他景点时，总数可能超过 30。
+- 建表脚本只补建缺少的表，保留已有数据和表结构。之前用 C 的测试脚本建过 `trip_members` 的同学，请先与 D 核对角色、状态约束和成员索引。重复执行不会升级旧表。
+- 每个城市有 3 个样例景点。北京故宫和北海公园有坐标，可用于地图联调。其他 28 条仍可搜索和关联行程。
 
 ## 2. 启动服务
 
-MySQL 账号需要具备目标库的读写权限。在仓库根目录用 PowerShell 7 运行下列命令。账号和密码只在本机设置。
+MySQL 账号需要具备目标库的读写权限。在本 README 所在的后端目录用 PowerShell 7 运行下列命令。账号和密码只在本机设置。
 
 ```powershell
 $env:TRIP_DB_USER = Read-Host 'MySQL 用户名'
 $env:TRIP_DB_PASSWORD = Read-Host 'MySQL 密码' -MaskInput
-Set-Location backend
 mvn spring-boot:run
 ```
 
