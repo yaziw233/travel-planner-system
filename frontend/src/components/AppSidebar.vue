@@ -6,12 +6,18 @@ import BrandLogo from './BrandLogo.vue'
 const route = useRoute()
 
 // 根据当前页面决定菜单高亮状态
+
 const activeMenu = computed(() => {
-  if (route.path.startsWith('/trips')) {
+  if (
+    route.path.startsWith('/trips') ||
+    route.path.startsWith('/app/trips')
+  ) {
     return '/trips'
   }
+
   return '/dashboard'
 })
+
 </script>
 
 <template>

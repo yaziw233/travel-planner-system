@@ -38,6 +38,25 @@ const destinationData: Record<string, Destination> = {
     spots: ['清水寺', '伏见稻荷大社', '岚山', '祇园'],
     tips: '建议穿着舒适的鞋子，安排时间慢慢探索京都的传统街区。'
   },
+  
+  tokyo: {
+    name: '东京',
+    region: '日本 · 东京',
+    image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1600&q=85',
+    description: '东京是一座融合现代都市活力与传统日本文化的国际化城市。从繁华的涩谷、新宿，到充满历史气息的浅草寺，你可以感受现代建筑、传统文化、美食购物与动漫文化交织的独特魅力。',
+    season: '3月—5月、9月—11月',
+    days: '4—5天',
+    spots: [
+      '浅草寺',
+      '东京塔',
+      '涩谷十字路口',
+      '新宿',
+      '东京晴空塔',
+      '上野公园'
+    ],
+    tips: '建议购买交通卡方便搭乘地铁，热门景点尽量提前预约。春季可以欣赏樱花，秋季适合城市漫游。'
+  },
+
   switzerland: {
     name: '瑞士',
     region: '欧洲 · 瑞士',

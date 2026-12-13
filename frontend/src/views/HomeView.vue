@@ -27,11 +27,12 @@ const destinations: Destination[] = [
     image: 'https://images.unsplash.com/photo-1759322451543-68c2217e9046?auto=format&fit=crop&w=900&q=85'
   },
   {
-    name: '京都',
-    slug: 'kyoto',
-    country: '日本',
+    name: '东京',
+    slug: 'tokyo',
+    country: '日本 · 东京',
     description: '感受古都的四季与文化',
-    image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=900&q=85'
+   image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=900&q=85'
+    
   },
   {
     name: '瑞士',

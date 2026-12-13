@@ -2,6 +2,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { getTrips, type Trip } from '../utils/tripStorage'
+import { destinationCovers, getDefaultDestinationCover } from '../utils/destinationCovers'
 
 type Destination = {
   name: string
@@ -150,7 +151,6 @@ function shuffleHeroPhotos() {
 }
 
 
-
 function dateKey(date: Date): string {
   const y = date.getFullYear()
   const m = String(date.getMonth() + 1).padStart(2, '0')
@@ -185,6 +185,10 @@ function createNewTrip() {
 function viewTrips() {
   router.push('/trips')
 }
+// 打开指定旅行项目详情
+function openTrip(id: string) {
+  router.push(`/trips/${id}`)
+}
 
 const totalTrips = computed(() => trips.value.length)
 const totalMembers = computed(() =>
@@ -207,19 +211,32 @@ const recentTrips = computed(() => [...trips.value]
   .sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime())
   .slice(0, 3))
 
-const defaultImage = 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&q=85'
-function getTripImage(destination: string): string {
-  const name = (destination || '').toLowerCase()
-  if (name.includes('桂林') || name.includes('广西')) return 'https://images.unsplash.com/photo-1529921879218-f99546d6b7e1?w=900&q=85'
-  if (name.includes('京都') || name.includes('日本')) return 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=900&q=85'
-  if (name.includes('瑞士') || name.includes('欧洲')) return 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=900&q=85'
-  if (name.includes('三亚') || name.includes('海南')) return 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=85'
-  return defaultImage
+
+ 
+// 旅行卡片封面统一读取公共目的地图片配置；用户自定义封面始终优先。
+function getTripImage(trip: Trip): string {
+  if (trip.coverImage) return trip.coverImage
+  const index = trips.value.findIndex(item => item.id === trip.id)
+  return getDefaultDestinationCover(index >= 0 ? index : 0)
 }
-function handleImageError(event: Event) {
+
+// 图片加载失败时回退到本地默认图，避免外链失效造成破图。
+function handleImageError(event: Event, trip?: Trip) {
   const img = event.target as HTMLImageElement
-  if (img && img.src !== defaultImage) img.src = defaultImage
+  if (!img) return
+  if (img.dataset.fallbackApplied === 'true') {
+    img.style.visibility = 'hidden'
+    return
+  }
+  img.dataset.fallbackApplied = 'true'
+  if (trip) {
+    const index = trips.value.findIndex(item => item.id === trip.id)
+    img.src = getDefaultDestinationCover(index >= 0 ? index : 0)
+  } else {
+    img.src = getDefaultDestinationCover(0)
+  }
 }
+
 function formatDate(value: string): string {
   const date = parseDate(value)
   return date ? `${date.getMonth() + 1}月${date.getDate()}日` : '日期待定'
@@ -314,18 +331,13 @@ function goToCurrentMonth() {
   currentMonth.value = new Date(now.getFullYear(), now.getMonth(), 1)
 }
 
-const inspirations: Destination[] = [
-  { name: '桂林山水', location: '中国 · 广西', image: 'https://images.unsplash.com/photo-1529921879218-f99546d6b7e1?w=900&q=85', description: '沿着漓江感受山水相依的诗意风景，在喀斯特峰林之间寻找慢下来的旅行节奏。', highlights: ['漓江竹筏', '阳朔西街', '象鼻山'] },
-  { name: '京都古街', location: '日本 · 京都', image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=900&q=85', description: '穿行于古寺、町屋与石板路之间，感受京都四季变化和传统文化。', highlights: ['清水寺', '伏见稻荷大社', '祇园'] },
-  { name: '瑞士雪山', location: '欧洲 · 瑞士', image: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=900&q=85', description: '雪山、湖泊与草甸构成阿尔卑斯的经典风景，适合安排一场自然探索之旅。', highlights: ['少女峰', '因特拉肯', '卢塞恩湖'] },
-  { name: '海岛假期', location: '中国 · 三亚', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=85', description: '在海风、沙滩和阳光之间放松身心，享受轻松自在的海岛时光。', highlights: ['亚龙湾', '蜈支洲岛', '天涯海角'] },
-  { name: '张家界奇峰', location: '中国 · 湖南', image: 'https://images.unsplash.com/photo-1511497584788-876760111969?w=900&q=85', description: '走进层叠山峦与云雾之间，体验壮阔的自然地貌和山间步道。', highlights: ['国家森林公园', '天门山', '金鞭溪'] },
-  { name: '成都慢生活', location: '中国 · 四川', image: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=900&q=85', description: '从街巷茶馆到川味美食，在悠闲的城市节奏里发现生活的乐趣。', highlights: ['宽窄巷子', '大熊猫基地', '锦里'] },
-  { name: '重庆山城', location: '中国 · 重庆', image: 'https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?w=900&q=85', description: '感受山城层叠的城市肌理、江岸夜景和热闹鲜活的街头烟火。', highlights: ['洪崖洞', '李子坝', '长江索道'] },
-  { name: '厦门海岸', location: '中国 · 福建', image: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&q=85', description: '沿着海岸散步，在文艺街区、海边日落和闽南风情中度过悠闲假期。', highlights: ['鼓浪屿', '环岛路', '沙坡尾'] },
-  { name: '伊斯坦布尔', location: '土耳其 · 伊斯坦布尔', image: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=900&q=85', description: '在欧亚交汇之处探索古老建筑、集市文化与博斯普鲁斯海峡风光。', highlights: ['圣索菲亚大教堂', '蓝色清真寺', '大巴扎'] },
-  { name: '巴厘岛度假', location: '印度尼西亚 · 巴厘岛', image: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=900&q=85', description: '热带雨林、海岸与特色寺庙交织，适合安排放松身心的度假行程。', highlights: ['乌布', '海神庙', '金巴兰海滩'] }
-]
+const inspirations: Destination[] = destinationCovers.map(item => ({
+  name: item.name,
+  location: item.location,
+  image: item.image,
+  description: item.description,
+  highlights: item.highlights
+}))
 function openDestination(destination: Destination) {
   selectedDestination.value = destination
   destinationDialogVisible.value = true
@@ -407,7 +419,7 @@ function openFeature(feature: Feature) {
     <section class="welcome-banner">
       <div class="welcome-background" aria-hidden="true">
         <img
-          src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=2200&q=90"
+          src="/images/destinations/guilin-li-river.jpg"
           alt=""
           @error="handleImageError"
         />
@@ -483,16 +495,16 @@ function openFeature(feature: Feature) {
         <div class="panel-heading"><div><span class="section-en">MY JOURNEYS</span><h2>我的旅行</h2><p>最近创建的旅行计划</p></div><button class="text-link" @click="viewTrips">查看全部 <span>→</span></button></div>
         <div v-if="recentTrips.length" class="trip-list">
           <button
-            v-for="(trip, index) in recentTrips"
+             v-for="(trip, index) in recentTrips"
             :key="trip.id"
             class="trip-card"
-            @click="viewTrips"
-          >
+            @click="openTrip(trip.id)"
+>
             <div class="trip-cover">
               <img
-                :src="getTripImage(trip.destination)"
+               :src="getTripImage(trip)"
                 :alt="trip.destination || trip.name"
-                @error="handleImageError"
+                @error="handleImageError($event, trip)"
               />
               <div class="trip-cover-top">
                 <span class="trip-status" :class="statusClass(trip)">{{ tripStatus(trip) }}</span>
