@@ -1,6 +1,7 @@
 import request from '../utils/request'
 
 export interface ScheduleTrip {
+  creatorId?: number
   tripId: number
   name: string
   destination: string

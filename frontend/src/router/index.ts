@@ -14,6 +14,7 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
 
   routes: [
+    { path: '/share/:token', alias: '/shares/:token', name: 'shared-trip', component: () => import('../views/sharing/SharedTripView.vue') },
     {
       path: '/login',
       name: 'login',

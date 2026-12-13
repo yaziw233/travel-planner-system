@@ -2,6 +2,8 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { getTrips, type Trip } from '../utils/tripStorage'
+import DashboardShare from './sharing/DashboardShare.vue'
+const shareOpen = ref(false)
 
 type Destination = {
   name: string
@@ -389,7 +391,7 @@ const features: Feature[] = [
     description: '生成只读分享链接，让伙伴查看旅行安排。',
     icon: '🔗',
     tone: 'teal',
-    status: '待接入',
+    status: '选择旅行',
     preview: 'sharing',
     placement: '旅行详情页 · 分享与导出',
     outputs: ['生成并复制分享链接', '7 天有效期与撤销管理', '访客只读查看公开行程', '浏览器打印行程'],
@@ -397,6 +399,10 @@ const features: Feature[] = [
   }
 ]
 function openFeature(feature: Feature) {
+  if (feature.preview === 'sharing') {
+    shareOpen.value = true
+    return
+  }
   if (feature.preview === 'itinerary' || feature.preview === 'map') {
     router.push({ name: 'itinerary', query: feature.preview === 'map' ? { view: 'map' } : {} })
     return
@@ -706,8 +712,8 @@ function openFeature(feature: Feature) {
                   <span class="sharing-readonly-tag">只读</span>
                 </div>
                 <div class="sharing-link-placeholder">
-                  <span>分享链接生成后显示在这里</span>
-                  <b>复制</b>
+                  <span>从我创建的旅行中选择</span>
+                  <b>分享 →</b>
                 </div>
                 <div class="sharing-preview-foot">
                   <span>有效期 7 天</span>
@@ -788,6 +794,9 @@ function openFeature(feature: Feature) {
       <div class="all-destinations-grid"><button v-for="item in inspirations" :key="item.name" class="all-destination-item" @click="allDestinationsVisible = false; openDestination(item)"><img :src="item.image" :alt="item.name" @error="handleImageError" /><span><strong>{{ item.name }}</strong><small>{{ item.location }}</small></span></button></div>
     </el-dialog>
 
+    <el-dialog v-model="shareOpen" title="旅行分享" width="min(480px, 92vw)" destroy-on-close>
+      <DashboardShare />
+    </el-dialog>
     <el-dialog v-model="featureDialogVisible" :title="selectedFeature?.title || '功能模块'" width="500px" class="travel-dialog" destroy-on-close>
       <div v-if="selectedFeature" class="feature-dialog-content">
         <span class="feature-dialog-icon">{{ selectedFeature.icon }}</span>

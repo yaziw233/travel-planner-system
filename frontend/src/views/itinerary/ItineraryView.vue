@@ -8,6 +8,7 @@ import { listScheduleTrips, loadScheduleTrip, loadScheduleDay, type ScheduleDay,
 import { useAccountStore } from '../../stores/account'
 import ActivityEditor from './ActivityEditor.vue'
 import MapGuide from './MapGuide.vue'
+import TripSharePanel from '../sharing/TripSharePanel.vue'
 import { removeActivity, type Activity } from '../../api/itinerary'
 const DayMap = defineAsyncComponent(() => import('./DayMap.vue'))
 
@@ -154,6 +155,7 @@ watch(() => route.fullPath, () => { statusText.value = ''; load() }, { immediate
     </div>
     <div v-else-if="local" class="schedule-box"><Calendar /><h2>{{ local.name }} · 本地旅行尚未同步</h2><p>当前旅行保存在此浏览器中。请选择账号中的旅行，查看已保存的每日活动。</p><RouterLink :to="{ name: 'itinerary', query: { view: mapMode ? 'map' : undefined } }">选择旅行</RouterLink></div>
     <section v-else-if="day" class="schedule-sheet">
+      <TripSharePanel v-if="!mapMode && trip?.creatorId" :key="id" :trip-id="id" :creator-id="trip.creatorId" />
       <div class="view-tools">
         <RouterLink :to="{ query: { date: day.activityDate } }" :aria-current="!mapMode ? 'page' : undefined">时间轴</RouterLink>
         <RouterLink :to="{ query: { date: day.activityDate, view: 'map' } }" :aria-current="mapMode ? 'page' : undefined">地点地图</RouterLink>
