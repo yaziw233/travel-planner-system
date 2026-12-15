@@ -1,0 +1,406 @@
+.poi-page {
+  --ink: #1e443d;
+  --leaf: #236353;
+  max-width: 1160px;
+  margin: 0 auto 40px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.poi-hero {
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 20px;
+  color: white;
+  background: linear-gradient(95deg, #143d36f2, #19392b40), url('../../assets/account/guilin.jpg') center 52% / cover, #325b4c;
+}
+.poi-hero nav { display: inline-flex; gap: 3px; padding: 4px; background: #102e29c7; border-radius: 9px; }
+.poi-hero nav a { color: white; text-decoration: none; font-size: 13px; padding: 8px 12px; border-radius: 6px; }
+.poi-hero nav a.router-link-active { background: #f6f8ed; color: var(--ink); }
+.poi-hero h1 { margin: 28px 0 8px; font-size: clamp(28px, 4vw, 46px); }
+.poi-hero p { margin: 0; line-height: 1.7; }
+.poi-filters, .poi-detail, .poi-state, .poi-card { background: white; border: 1px solid #d9e4df; border-radius: 16px; }
+.poi-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin: 18px 0 26px; padding: 20px; }
+.poi-filters label { flex: 1 1 140px; min-width: 0; display: grid; gap: 7px; font-size: 13px; font-weight: 600; }
+.poi-filters label:first-child { flex-grow: 2; }
+.poi-filters input, .poi-page button { font: inherit; color: var(--ink); border: 1px solid #bccfc6; border-radius: 8px; padding: 10px 12px; background: white; }
+.poi-filters input { width: 100%; min-height: 42px; }
+.poi-page button { cursor: pointer; min-height: 42px; font-size: 14px; }
+.poi-page button:hover { background: #edf5ef; }
+.poi-page button.poi-primary, .poi-page button[aria-pressed=true] { background: var(--leaf); color: white; }
+.poi-page button:disabled { opacity: .6; cursor: wait; }
+.poi-page :focus-visible { outline: 3px solid #55a994; outline-offset: 2px; }
+.poi-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 14px; }
+.poi-heading h2 { margin: 0; font-size: 21px; }
+.poi-heading > span { font-size: 13px; color: #536e64; }
+.poi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); gap: 16px; }
+.poi-card { display: flex; flex-direction: column; padding: 22px; border-top: 4px solid #83af9d; }
+.poi-card .poi-heading, .poi-detail .poi-heading { margin-top: 0; }
+.poi-card .poi-tag { background: #eaf3ed; color: #36654e; border-radius: 16px; padding: 5px 11px; }
+.poi-card .poi-save { display: grid; place-items: center; width: 42px; border-radius: 50%; }
+.poi-card svg { width: 18px; height: 18px; }
+.poi-card h3 { font-size: 23px; margin: 8px 0; }
+.poi-card a, .poi-back, .poi-state a { color: var(--leaf); text-underline-offset: 4px; }
+.poi-card a { text-decoration: none; }
+.poi-card a:hover { text-decoration: underline; }
+.poi-card p, .poi-intro { color: #52675e; line-height: 1.8; }
+.poi-card footer { display: flex; flex-wrap: wrap; gap: 15px; margin-top: auto; padding-top: 14px; border-top: 1px solid #e2eae5; }
+.poi-card footer span { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; }
+.poi-state { padding: 40px 20px; text-align: center; margin-top: 18px; }
+.poi-state > svg { width: 40px; color: #749984; }
+.poi-back { display: inline-block; margin: 20px 0; }
+.poi-detail { padding: clamp(18px, 3vw, 36px); }
+.poi-detail dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 14px; margin-bottom: 0; }
+.poi-detail dl div { background: #f4f7f3; padding: 16px; border-radius: 9px; }
+.poi-detail dt { color: #596e61; font-size: 13px; }
+.poi-detail dd { margin: 7px 0 0; line-height: 1.5; }
+.poi-hero.poi-hero-favorites {
+  background-image: linear-gradient(90deg, #102e35c9, transparent 72%), url('../../assets/favorites-lake.jpg');
+  background-position: 65% 56%;
+}
+.poi-hero.poi-hero-discover {
+  background-image: linear-gradient(95deg, #183b2dcc, transparent 76%), url('../../assets/discover-terraces.jpg');
+  background-position: 65% 54%;
+}
+.saved-album { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(220px,1fr); gap: 18px; }
+.saved-album > * { grid-column: 1/-1; min-width: 0; }
+.saved-album > .poi-hero { grid-column: 1; border-radius: 20px 6px 6px 20px; display: flex; flex-direction: column; align-items: start; justify-content: space-between; min-height: 270px; }
+.saved-album .poi-hero p { max-width: 36em; line-height: 1.85; }
+.saved-album > .album-note { grid-column: 2; padding: clamp(20px,3vw,36px); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; background: #f8f1df; border: 1px solid #e3d6b7; border-radius: 6px 20px 20px 6px; color: #483f30; }
+.album-note svg { width: 27px; height: 27px; color: #986633; }
+.album-note h2 { margin: 0; font: 700 23px/1.4 "Songti SC",SimSun,serif; }
+.album-note p { margin: 8px 0 14px; line-height: 1.8; font-size: 14px; }
+.album-note a { color: #735024; text-underline-offset: 4px; }
+.saved-album > .poi-state,.saved-album > .poi-heading { margin: 0; }
+.saved-album .poi-card { border-top-color: #bc9b65; background: linear-gradient(125deg,#fff,#fffcf4); }
+@media(max-width: 760px) {
+  .saved-album { grid-template-columns: 1fr; gap: 12px; }
+  .saved-album > .album-note,.saved-album > .poi-hero { grid-column: 1; border-radius: 14px; }
+  .saved-album > .album-note { flex-direction: row; justify-content: start; }
+  .album-note svg { flex: 0 0 24px; }
+  .saved-album > .poi-hero { min-height: 205px; }
+}
+
+/* =====================================
+   旅途同行 POI 页面视觉融合
+   保留 B 的绿色探索主题
+===================================== */
+
+.poi-page {
+  --ink: #293f5e;
+  --leaf: #287966;
+
+  color: #293f5e;
+  font-family: var(--font-main, "Microsoft YaHei", sans-serif);
+}
+
+/* 标题统一 */
+.poi-heading h2,
+.poi-detail h1,
+.poi-detail h2 {
+  color: #293f5e;
+  font-family: var(--font-main, "Microsoft YaHei", sans-serif);
+  font-weight: 700;
+}
+
+/* 保留绿色搜索按钮和分类标签 */
+.poi-page button.poi-primary,
+.poi-page button[aria-pressed="true"] {
+  color: white;
+  background: #287966;
+  border-color: #287966;
+}
+
+.poi-page button.poi-primary:hover,
+.poi-page button[aria-pressed="true"]:hover {
+  background: #216655;
+}
+
+/* 输入框统一 */
+.poi-filters input {
+  color: #293f5e;
+  border-color: #dfe8ef;
+  border-radius: 9px;
+}
+
+.poi-filters input:focus {
+  border-color: #287966;
+  outline: 3px solid rgba(40, 121, 102, .12);
+}
+
+/* 景点卡片保留绿色顶部边框 */
+.poi-card {
+  border-color: #e4ece7;
+  border-top: 4px solid #83af9d;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 4px 15px rgba(41, 63, 94, .035);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.poi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 24px rgba(41, 63, 94, .08);
+}
+
+/* 绿色景点标签 */
+.poi-card .poi-tag {
+  color: #287966;
+  background: #eaf4ef;
+  border-radius: 20px;
+}
+
+/* 收藏图标继续使用绿色 */
+.poi-card .poi-save {
+  color: #287966;
+  background: white;
+  border-color: #d8e9df;
+}
+
+.poi-card .poi-save:hover {
+  color: white;
+  background: #287966;
+}
+
+/* 景点详情信息 */
+.poi-detail {
+  border-color: #e7edf5;
+  border-radius: 16px;
+}
+
+.poi-detail dl div {
+  color: #526984;
+  background: #f4f7fb;
+  border-radius: 10px;
+}
+
+/* 我的收藏：把米黄色说明卡改为浅绿色 */
+.saved-album > .album-note {
+  color: #293f5e;
+  background: #eaf4ef;
+  border-color: #d8e9df;
+  border-radius: 14px;
+}
+
+.album-note svg {
+  color: #287966;
+}
+
+.album-note h2 {
+  color: #293f5e;
+  font-family: var(--font-main, "Microsoft YaHei", sans-serif);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.album-note p {
+  color: #657d75;
+}
+
+.album-note a {
+  color: #287966;
+  font-weight: 600;
+}
+
+/* 收藏卡片不再使用金色 */
+.saved-album .poi-card {
+  color: #293f5e;
+  background: white;
+  border-top-color: #83af9d;
+}
+
+/* 空状态统一 */
+.poi-state {
+  border-color: #e7edf5;
+  border-radius: 16px;
+  color: #526984;
+}
+
+.poi-state > svg {
+  color: #287966;
+}
+
+/* 页面适配 */
+@media (max-width: 760px) {
+  .poi-page {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+
+/* =====================================
+   POI 最终视觉融合
+   蓝色管理体系 + 绿色探索体系
+===================================== */
+
+.poi-page {
+  --ink: #293f5e;
+  --leaf: #287966;
+  --poi-blue: #438cf5;
+  --poi-border: #e7edf5;
+  --poi-muted: #8295af;
+
+  font-family: var(--font-main, "Microsoft YaHei", sans-serif);
+  color: var(--ink);
+}
+
+/* 景点发现和收藏导航 */
+.poi-hero nav {
+  background: rgba(20, 48, 43, .76);
+  border: 1px solid rgba(255, 255, 255, .16);
+  backdrop-filter: blur(10px);
+}
+
+.poi-hero nav a {
+  transition: background .2s, color .2s;
+}
+
+.poi-hero nav a.router-link-active {
+  color: #2869bd;
+  background: #edf4ff;
+  font-weight: 700;
+}
+
+/* 搜索区域：白色卡片 + 蓝色结构 */
+.poi-filters {
+  background: #ffffff;
+  border: 1px solid var(--poi-border);
+  border-top: 3px solid var(--poi-blue);
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(41, 63, 94, .045);
+  gap: 14px;
+}
+
+.poi-filters label {
+  color: #526984;
+}
+
+.poi-filters input {
+  min-height: 44px;
+  color: var(--ink);
+  background: #f9fbfe;
+  border: 1px solid #dfe8f2;
+  border-radius: 9px;
+}
+
+.poi-filters input:focus {
+  background: white;
+  border-color: var(--poi-blue);
+  outline: 3px solid rgba(67, 140, 245, .12);
+}
+
+/* 搜索按钮继续使用绿色 */
+.poi-page button.poi-primary {
+  color: white;
+  background: var(--leaf);
+  border-color: var(--leaf);
+  font-weight: 600;
+  padding-left: 23px;
+  padding-right: 23px;
+}
+
+.poi-page button.poi-primary:hover {
+  background: #216655;
+}
+
+/* 重置按钮使用蓝灰色 */
+.poi-filters button:not(.poi-primary) {
+  color: #526984;
+  background: white;
+  border-color: #dfe8f2;
+}
+
+.poi-filters button:not(.poi-primary):hover {
+  color: var(--poi-blue);
+  background: #edf4ff;
+  border-color: #c8dcf7;
+}
+
+/* 页面标题 */
+.poi-heading h2 {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.poi-heading > span {
+  color: var(--poi-muted);
+}
+
+/* 卡片保留探索绿色 */
+.poi-card {
+  border-color: var(--poi-border);
+  border-top: 4px solid #83af9d;
+  border-radius: 15px;
+  box-shadow: 0 4px 16px rgba(41, 63, 94, .04);
+}
+
+.poi-card h3 {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.poi-card p {
+  color: #657d75;
+}
+
+/* 分类标签 */
+.poi-card .poi-tag {
+  color: var(--leaf);
+  background: #eaf4ef;
+}
+
+/* 收藏操作 */
+.poi-card .poi-save {
+  color: var(--leaf);
+  background: #f4faf6;
+  border-color: #d8e9df;
+}
+
+.poi-card .poi-save:hover {
+  color: white;
+  background: var(--leaf);
+}
+
+/* 收藏说明：浅绿色保留 B 的特色 */
+.saved-album > .album-note {
+  background: #eaf4ef;
+  border: 1px solid #d8e9df;
+  border-radius: 15px;
+}
+
+.album-note h2 {
+  color: var(--ink);
+  font-family: var(--font-main, "Microsoft YaHei", sans-serif);
+}
+
+.album-note p {
+  color: #657d75;
+}
+
+.album-note a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #2869bd;
+  font-weight: 600;
+}
+
+/* 空状态和详情卡片 */
+.poi-detail,
+.poi-state {
+  border-color: var(--poi-border);
+  border-radius: 15px;
+}
+
+.poi-detail dl div {
+  background: #f4f7fb;
+}
+
+.poi-page :focus-visible {
+  outline: 3px solid rgba(67, 140, 245, .3);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .poi-filters {
+    padding: 16px;
+  }
+}
